@@ -1,16 +1,13 @@
+import 'package:flutter_test/flutter_test.dart';
+
 import 'package:magnet/magnet.dart';
-import 'package:test/test.dart';
 
 void main() {
-  group('A group of tests', () {
-    final awesome = Awesome();
-
-    setUp(() {
-      // Additional setup goes here.
-    });
-
-    test('First Test', () {
-      expect(awesome.isAwesome, isTrue);
-    });
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test('Magnet Engine should initialize with development config', () async {
+    final config = MagnetConfig(schemaServerUrl: "http://api.opencrafts.io/");
+    final magnet = await Magnet.init(config: config);
+    expect(magnet.initialized, true);
+    expect(magnet.config.debugMode, true);
   });
 }
